@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message for Mannat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500;700&family=Playfair+Display:ital,wght@1,600&display=swap');
+        
+        body {
+            background: radial-gradient(circle at center, #1a0a0a 0%, #050202 100%);
+            color: #fff;
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fancy-font { font-family: 'Dancing Script', cursive; }
+        .serif-italic { font-family: 'Playfair Display', serif; font-style: italic; }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 182, 193, 0.15);
+            border-radius: 2.5rem;
+            padding: 3.5rem;
+            text-align: center;
+            max-width: 550px;
+            width: 90%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            animation: floatIn 1.8s ease-out;
+        }
+
+        @keyframes floatIn {
+            0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #ff4d6d, #ff758f);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 25px rgba(255, 77, 109, 0.5);
+        }
+
+        .btn-no {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .btn-no:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .heart-particle {
+            position: absolute;
+            pointer-events: none;
+            color: #ff4d6d;
+            animation: rise 5s ease-in forwards;
+            filter: drop-shadow(0 0 5px rgba(255, 77, 109, 0.3));
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scale(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) scale(1.8) rotate(360deg); opacity: 0; }
+        }
+
+        .hidden { display: none; }
+
+        .fade-in-text {
+            animation: textFocus 2s ease-out;
+        }
+
+        @keyframes textFocus {
+            0% { filter: blur(10px); opacity: 0; }
+            100% { filter: blur(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Step 1: The Beginning -->
+    <div id="step-1" class="card">
+        <h1 class="text-4xl md:text-5xl font-bold fancy-font text-pink-300 mb-6">Hi Mannat...</h1>
+        <p class="text-lg text-gray-300 leading-relaxed mb-8 fade-in-text">
+            I’ve sat down to write this a dozen times, but words always seem to fall short when I try to describe someone as special as you. 
+        </p>
+        <button onclick="nextStep(2)" class="btn-yes text-white font-bold py-3 px-12 rounded-full transition-all shadow-lg">
+            There's more I want to say...
+        </button>
+    </div>
+
+    <!-- Step 2: The Connection -->
+    <div id="step-2" class="card hidden">
+        <p class="text-xl text-gray-200 leading-relaxed mb-6 serif-italic">
+            "You aren't just a part of my life, Mannat. You're the part that makes everything else make sense."
+        </p>
+        <p class="text-lg text-gray-300 mb-8">
+            Before I met you, I didn't realize how much color was missing from my world. Your laughter is my favorite song, and your happiness is my only priority.
+        </p>
+        <button onclick="nextStep(3)" class="btn-yes text-white font-bold py-3 px-12 rounded-full transition-all shadow-lg">
+            Keep going?
+        </button>
+    </div>
+
+    <!-- Step 3: The Realization -->
+    <div id="step-3" class="card hidden">
+        <p class="text-xl text-gray-200 mb-6">
+            I’ve realized that my favorite place to be is wherever you are. Whether we are talking for hours or just sitting in silence, every second feels like a gift.
+        </p>
+        <p class="text-2xl fancy-font text-pink-300 mb-8">
+            I want to be the reason you smile today, and every day after.
+        </p>
+        <button onclick="nextStep(4)" class="btn-yes text-white font-bold py-3 px-12 rounded-full shadow-lg">
+            I have one question...
+        </button>
+    </div>
+
+    <!-- Step 4: The Proposal -->
+    <div id="step-4" class="card hidden">
+        <h2 class="text-3xl font-bold mb-6 text-white">Mannat,</h2>
+        <p class="text-xl text-gray-300 mb-10">
+            Will you make this Valentine’s Day—and every day of my life—truly perfect by being mine?
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <button onclick="showSuccess()" class="btn-yes w-full sm:w-auto text-white font-bold py-4 px-14 rounded-full text-xl shadow-xl">
+                YES
+            </button>
+            <button onclick="showNoPath()" class="btn-no w-full sm:w-auto text-gray-400 py-4 px-14 rounded-full text-lg hover:text-white transition-colors">
+                No
+            </button>
+        </div>
+    </div>
+
+    <!-- Step 5: The Gentle "No" Response -->
+    <div id="step-no" class="card hidden">
+        <h2 class="text-3xl font-bold mb-6 text-pink-200">I understand...</h2>
+        <p class="text-lg text-gray-300 mb-6">
+            It takes a lot of courage to be honest, and I respect you for that. My feelings for you won't change; I'll always be here to support you and cherish our bond.
+        </p>
+        <p class="text-md text-gray-400 italic mb-8">
+            (But Mannat, if there's even a tiny spark of 'yes' in your heart, I'm ready to wait for you forever.)
+        </p>
+        <div class="flex flex-col gap-4">
+            <button onclick="showSuccess()" class="text-pink-300 underline font-bold hover:text-pink-100 transition-colors">Wait, I want to say YES!</button>
+            <button onclick="showFinalNo()" class="text-gray-500 text-sm hover:underline">I’m sure of my choice.</button>
+        </div>
+    </div>
+
+    <!-- Step 6: Final Respectful No -->
+    <div id="step-final-no" class="card hidden">
+        <p class="text-xl text-gray-300 leading-relaxed mb-6">
+            Thank you for your honesty, Mannat. You are an incredible person, and I’m just grateful to have you in my life in any way you’ll have me.
+        </p>
+        <div class="text-pink-400 text-3xl">❤️</div>
+    </div>
+
+    <!-- Final Success Screen -->
+    <div id="success" class="hidden text-center max-w-2xl p-6">
+        <h1 class="text-7xl md:text-9xl fancy-font text-pink-400 mb-6 drop-shadow-2xl animate-pulse">Thank you!</h1>
+        <p class="text-3xl text-white serif-italic mb-6">You've just made me the luckiest person in existence.</p>
+        <p class="text-pink-100 text-2xl font-light max-w-lg mx-auto leading-relaxed">
+            I promise to love you, respect you, and make you laugh every single day, Mannat. 
+        </p>
+        <div class="mt-12 text-7xl animate-bounce">💖</div>
+    </div>
+
+    <script>
+        function nextStep(step) {
+            const currentCards = document.querySelectorAll('.card');
+            currentCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(-20px)';
+            });
+            
+            setTimeout(() => {
+                currentCards.forEach(card => card.classList.add('hidden'));
+                const nextCard = document.getElementById(`step-${step}`);
+                nextCard.classList.remove('hidden');
+                nextCard.style.opacity = '1';
+                nextCard.style.transform = 'translateY(0)';
+            }, 500);
+        }
+
+        function showNoPath() {
+            nextStep('no');
+        }
+
+        function showFinalNo() {
+            nextStep('final-no');
+        }
+
+        function showSuccess() {
+            document.querySelectorAll('.card').forEach(card => card.classList.add('hidden'));
+            const successEl = document.getElementById('success');
+            successEl.classList.remove('hidden');
+            
+            // Change background to a warmer romantic tone
+            document.body.style.transition = 'background 2s ease';
+            document.body.style.background = 'radial-gradient(circle at center, #3d0a14 0%, #050202 100%)';
+            
+            // Continuous heart shower
+            setInterval(createHeart, 120);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.innerHTML = Math.random() > 0.5 ? '❤️' : '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.bottom = '-10vh';
+            heart.style.fontSize = (Math.random() * 25 + 15) + 'px';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 5000);
+        }
+    </script>
+</body>
+</html>
